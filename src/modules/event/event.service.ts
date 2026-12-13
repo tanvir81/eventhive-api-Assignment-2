@@ -1,6 +1,6 @@
-import { pool } from "../../db";
-import { AppError, type IValidationError } from "../../utils/AppError";
-import type { IEventInput, IUpdateEventInput } from "./event.interface";
+import { pool } from "../../db/index.js";
+import { AppError, type IValidationError } from "../../utils/AppError.js";
+import type { IEventInput, IUpdateEventInput } from "./event.interface.js";
 
 const parseEventId = (id: string): number => {
   const eventId = Number(id);
@@ -61,18 +61,24 @@ const createEventInDb = async (organizerId: number, payload: IEventInput) => {
   if (
     typeof total_seats !== "number" ||
     !Number.isInteger(total_seats) ||
-    total_seats <= 0
+    total_seats <= 0 ||
+    total_seats > 2147483647
   ) {
     errors.push({
       field: "total_seats",
-      message: "Total seats must be a positive integer",
+      message: "Total seats must be a valid positive integer",
     });
   }
 
-  if (typeof price !== "number" || !Number.isFinite(price) || price < 0) {
+  if (
+    typeof price !== "number" ||
+    !Number.isFinite(price) ||
+    price < 0 ||
+    price > 99999999.99
+  ) {
     errors.push({
       field: "price",
-      message: "Price must be a non-negative number",
+      message: "Price must be a non-negative number up to 99999999.99",
     });
   }
 
@@ -133,7 +139,7 @@ const getAllEventsInDb = async (search?: string) => {
     values.push(`%${trimmedSearch}%`);
   }
 
-  query += ` ORDER BY created_at DESC`;
+  query += ` ORDER BY created_at DESC, id DESC`;
 
   const result = await pool.query(query, values);
 
@@ -274,20 +280,26 @@ const updateEventInDb = async (
         if (
           typeof value !== "number" ||
           !Number.isInteger(value) ||
-          value <= 0
+          value <= 0 ||
+          value > 2147483647
         ) {
           errors.push({
             field: "total_seats",
-            message: "Total seats must be a positive integer",
+            message: "Total seats must be a valid positive integer",
           });
         } else {
           validatedUpdates.push([key, value]);
         }
       } else if (key === "price") {
-        if (typeof value !== "number" || !Number.isFinite(value) || value < 0) {
+        if (
+          typeof value !== "number" ||
+          !Number.isFinite(value) ||
+          value < 0 ||
+          value > 99999999.99
+        ) {
           errors.push({
             field: "price",
-            message: "Price must be a non-negative number",
+            message: "Price must be a non-negative number up to 99999999.99",
           });
         } else {
           validatedUpdates.push([key, value]);

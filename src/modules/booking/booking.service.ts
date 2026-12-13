@@ -1,7 +1,7 @@
-import { pool } from "../../db";
-import { BOOKINGS_STATUS } from "../../types";
-import { AppError, type IValidationError } from "../../utils/AppError";
-import type { IBookingInput } from "./booking.interface";
+import { pool } from "../../db/index.js";
+import { BOOKINGS_STATUS } from "../../types/index.js";
+import { AppError, type IValidationError } from "../../utils/AppError.js";
+import type { IBookingInput } from "./booking.interface.js";
 
 const parseBookingId = (id: string): number => {
   const bookingId = Number(id);

@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
-import { AppError } from "../../utils/AppError";
-import sendResponse from "../../utils/sendResponse";
-import { eventService } from "./event.service";
+import { AppError } from "../../utils/AppError.js";
+import sendResponse from "../../utils/sendResponse.js";
+import { eventService } from "./event.service.js";
 
 // Create Event
 const createEvent = async (req: Request, res: Response) => {

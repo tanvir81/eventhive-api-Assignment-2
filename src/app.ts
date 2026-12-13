@@ -1,8 +1,8 @@
 import express, { type Request, type Response } from "express";
-import errorHandler from "./middleware/error.middleware";
-import { authRoute } from "./modules/auth/auth.route";
-import { bookingRoute } from "./modules/booking/booking.route";
-import { eventRoute } from "./modules/event/event.route";
+import errorHandler from "./middleware/error.middleware.js";
+import { authRoute } from "./modules/auth/auth.route.js";
+import { bookingRoute } from "./modules/booking/booking.route.js";
+import { eventRoute } from "./modules/event/event.route.js";
 
 const app = express();
 

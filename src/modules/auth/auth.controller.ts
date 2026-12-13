@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import sendResponse from "../../utils/sendResponse";
-import { authService } from "./auth.service";
+import sendResponse from "../../utils/sendResponse.js";
+import { authService } from "./auth.service.js";
 
 const createUser = async (req: Request, res: Response) => {
   const result = await authService.createUserInDb(req.body);

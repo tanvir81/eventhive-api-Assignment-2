@@ -1,8 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
-import { AppError, type IValidationError } from "../utils/AppError";
+import { AppError, type IValidationError } from "../utils/AppError.js";
 
 interface DatabaseError extends Error {
   code?: string;
+  constraint?: string;
 }
 
 const errorHandler = (
@@ -30,18 +31,18 @@ const errorHandler = (
 
   //----For PostgreSQL duplicate key error
   else if ((err as DatabaseError).code === "23505") {
+    const dbErr = err as DatabaseError;
     statusCode = 409;
-    message = "Email already registered";
+    message = dbErr.constraint?.includes("email")
+      ? "Email already registered"
+      : "Resource already exists";
   }
 
-  //-For PostgreSQL invalid input syntax 
+  //-For PostgreSQL invalid input syntax
   else if ((err as DatabaseError).code === "22P02") {
     statusCode = 400;
     message = "Invalid input format";
-  }
-
- 
-  else {
+  } else {
     console.error(err);
   }
 

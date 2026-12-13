@@ -1,4 +1,4 @@
-import type { Role } from "../../types";
+import type { Role } from "../../types/index.js";
 
 export interface IUser {
   name: string;

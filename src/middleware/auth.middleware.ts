@@ -1,9 +1,9 @@
 import type { NextFunction, Request, Response } from "express";
 import jwt, { type JwtPayload } from "jsonwebtoken";
-import config from "../config";
-import { pool } from "../db";
-import type { Role } from "../types";
-import { AppError } from "../utils/AppError";
+import config from "../config/index.js";
+import { pool } from "../db/index.js";
+import type { Role } from "../types/index.js";
+import { AppError } from "../utils/AppError.js";
 
 interface AuthTokenPayload extends JwtPayload {
   id: number;
@@ -18,8 +18,8 @@ const auth = (...roles: Role[]) => {
         throw new AppError("Unauthorized access", 401);
       }
 
-      const token = authHeader.startsWith("Bearer ")
-        ? authHeader.slice(7).trim()
+      const token = /^bearer\s+/i.test(authHeader)
+        ? authHeader.replace(/^bearer\s+/i, "").trim()
         : authHeader.trim();
 
       if (!token) {
@@ -27,24 +27,30 @@ const auth = (...roles: Role[]) => {
       }
 
       //----For Handle invalid or expired JWT
-      let decoded: AuthTokenPayload;
+      let decoded: string | JwtPayload;
 
       try {
-        decoded = jwt.verify(
-          token,
-          config.secret_key,
-        ) as AuthTokenPayload;
+        decoded = jwt.verify(token, config.secret_key);
       } catch (error) {
         throw new AppError("Invalid or expired token", 401);
       }
 
-      if (!decoded.id) {
+      if (
+        typeof decoded !== "object" ||
+        decoded === null ||
+        typeof (decoded as Partial<AuthTokenPayload>).id !== "number" ||
+        !Number.isInteger((decoded as Partial<AuthTokenPayload>).id) ||
+        (decoded as AuthTokenPayload).id <= 0 ||
+        (decoded as AuthTokenPayload).id > 2147483647
+      ) {
         throw new AppError("Invalid token", 401);
       }
 
+      const { id } = decoded as AuthTokenPayload;
+
       const result = await pool.query(
         `SELECT id, name, email, role FROM users WHERE id = $1`,
-        [decoded.id],
+        [id],
       );
 
       const user = result.rows[0];

@@ -1,10 +1,10 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import config from "../../config";
-import { pool } from "../../db";
-import type { Role } from "../../types";
-import { AppError, type IValidationError } from "../../utils/AppError";
-import type { ILoginUser, IUser, IUserResponse } from "./auth.interface";
+import config from "../../config/index.js";
+import { pool } from "../../db/index.js";
+import type { Role } from "../../types/index.js";
+import { AppError, type IValidationError } from "../../utils/AppError.js";
+import type { ILoginUser, IUser, IUserResponse } from "./auth.interface.js";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -46,13 +46,13 @@ const createUserInDb = async (payload: IUser) => {
   }
 
   const validName = (name as string).trim();
-  const validEmail = (email as string).trim();
+  const validEmail = (email as string).trim().toLowerCase();
   const validPassword = password as string;
   const validRole: Role =
     role === "organizer" || role === "attendee" ? role : "attendee";
 
   const existingUser = await pool.query(
-    "SELECT id FROM users WHERE email = $1",
+    "SELECT id FROM users WHERE LOWER(email) = $1",
     [validEmail],
   );
 
@@ -101,7 +101,7 @@ const loginUserInDb = async (payload: ILoginUser) => {
     throw new AppError("Validation Error", 400, errors);
   }
 
-  const validEmail = (email as string).trim();
+  const validEmail = (email as string).trim().toLowerCase();
   const validPassword = password as string;
 
   const result = await pool.query<{
@@ -110,9 +110,10 @@ const loginUserInDb = async (payload: ILoginUser) => {
     email: string;
     password: string;
     role: Role;
-  }>("SELECT id, name, email, password, role FROM users WHERE email = $1", [
-    validEmail,
-  ]);
+  }>(
+    "SELECT id, name, email, password, role FROM users WHERE LOWER(email) = $1",
+    [validEmail],
+  );
 
   const foundUser = result.rows[0];
 

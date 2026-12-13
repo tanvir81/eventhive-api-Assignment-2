@@ -1,7 +1,7 @@
 import { Router } from "express";
-import auth from "../../middleware/auth.middleware";
-import { USER_ROLE } from "../../types";
-import { eventController } from "./event.controller";
+import auth from "../../middleware/auth.middleware.js";
+import { USER_ROLE } from "../../types/index.js";
+import { eventController } from "./event.controller.js";
 
 const router = Router();
 
