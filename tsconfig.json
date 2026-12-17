@@ -9,7 +9,6 @@
     // See also https://aka.ms/tsconfig/module
     "module": "NodeNext",
     "target": "esnext",
-    "types": ["node"],
     "moduleResolution": "NodeNext",
     // For nodejs:
     // "lib": ["esnext"],
