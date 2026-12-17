@@ -6,7 +6,7 @@ A modular, scalable backend API for **EventHive**, an Event and Ticket Booking P
 
 ## Live Deployment & Technical Interview Videos
 
-- **Live Deployment URL:** `<YOUR_VERCEL_DEPLOYMENT_URL>` *(update after deploying to Vercel)*
+- **Live Deployment URL:** [https://eventhive-api-assignment-2.vercel.app](https://eventhive-api-assignment-2.vercel.app)
 - **GitHub Repository:** https://github.com/tanvir81/eventhive-api-Assignment-2
 - **Technical Interview Videos:**
   - **Question 1 – JWT Authentication Flow:** [Watch Video – JWT Authentication Flow](https://drive.google.com/file/d/1M6-Fp_0vpdsSePFoVF5uSb8im7IYEOvq/view?usp=sharing)
@@ -197,7 +197,7 @@ This repository includes [`vercel.json`](vercel.json) and [`api/index.ts`](api/i
 ## API Base URL & Authentication
 
 - **Local Base URL:** `http://localhost:5000/api/v1`
-- **Production Base URL:** `<YOUR_VERCEL_DEPLOYMENT_URL>/api/v1`
+- **Production Base URL:** `https://eventhive-api-assignment-2.vercel.app/api/v1`
 
 ### User Roles & Permissions
 
