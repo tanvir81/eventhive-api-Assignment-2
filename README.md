@@ -5,7 +5,7 @@ A modular, scalable backend API for **EventHive**, an Event and Ticket Booking P
 ---
 ## Table of Contents
 
--[Live Deployment & Technical Interview Videos](#live-deployment-technical-interview-videos)
+-- [Live Deployment & Technical Interview Videos](#live-deployment-technical-interview-videos)
 - [Features](#features)
 - [Technology Stack](#technology-stack)
 - [Project Architecture](#project-architecture)
@@ -154,7 +154,7 @@ JWT_EXPIRES_IN=7d
 - **`events`**: `id`, `title`, `description`, `category`, `date`, `location`, `total_seats` (`> 0`), `available_seats` (`0 <= available_seats <= total_seats`), `price` (`NUMERIC(10, 2) >= 0`), `organizer_id` (FK → `users(id) ON DELETE CASCADE`), `created_at`, `updated_at`
 - **`bookings`**: `id`, `event_id` (FK → `events(id) ON DELETE CASCADE`), `attendee_id` (FK → `users(id) ON DELETE CASCADE`), `tickets_booked` (`> 0`), `total_price` (`NUMERIC(10, 2) >= 0`), `status` (`'confirmed'` | `'cancelled'`, default `'confirmed'`), `created_at`, `updated_at`
 
-*(Note: `api/index.ts` for Vercel serverless re-exports `src/app.ts` directly without calling `initDB()` on each request, so initialize your NeonDB tables by running the server locally once against your `DATABASE_URL` before deploying.)*
+
 
 ---
 
