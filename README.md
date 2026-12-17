@@ -591,3 +591,5 @@ Authorization: <JWT_TOKEN>
   }
   ```
 - **Error Responses:** `400` Invalid booking ID / event already passed · `401` Unauthorized · `403` Forbidden · `404` Booking not found · `409` Already cancelled
+
+Thank you for exploring the EventHive API!
