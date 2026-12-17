@@ -3,6 +3,20 @@
 A modular, scalable backend API for **EventHive**, an Event and Ticket Booking Platform built with **Node.js**, **Express.js 5**, **TypeScript**, and **PostgreSQL (Neon)**. It supports role-based access control (`attendee` and `organizer`), event management with search and capacity recalculation, and transaction-safe ticket booking and cancellation.
 
 ---
+## Table of Contents
+
+-[Live Deployment & Technical Interview Videos](#live-deployment-technical-interview-videos)
+- [Features](#features)
+- [Technology Stack](#technology-stack)
+- [Project Architecture](#project-architecture)
+- [Folder Structure](#folder-structure)
+- [Installation and Setup](#installation-and-setup)
+- [Environment Variables](#environment-variables)
+- [Available Scripts](#available-scripts)
+- [Running Locally](#running-locally)
+- [Deployment](#deployment)
+- [API Documentation](#api-documentation)
+- [Error Handling](#error-handling)
 
 ## Live Deployment & Technical Interview Videos
 
