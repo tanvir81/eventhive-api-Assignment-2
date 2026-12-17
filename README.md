@@ -1,6 +1,7 @@
 # EventHive API
 
 A modular, scalable backend API for **EventHive**, an Event and Ticket Booking Platform built with **Node.js**, **Express.js 5**, **TypeScript**, and **PostgreSQL (Neon)**. It supports role-based access control (`attendee` and `organizer`), event management with search and capacity recalculation, and transaction-safe ticket booking and cancellation.
+This project was developed as part of Programming Hero Assignment 2.
 
 ---
 ## Table of Contents
